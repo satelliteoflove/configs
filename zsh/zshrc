@@ -118,6 +118,9 @@ alias gcodb='find ./ -type d -name ".git" -exec sh -c '\''cd "{}" && cd .. && pw
 
 source $ZSH/oh-my-zsh.sh
 
+bindkey '^[[1;3C' forward-word
+bindkey '^[[1;3D' backward-word
+
 if (( $+commands[awsume] )); then
   #AWSume alias to source the AWSume script
   alias awsume=". awsume"
