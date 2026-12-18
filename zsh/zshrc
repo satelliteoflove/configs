@@ -197,6 +197,14 @@ else
   export PATH="$BUN_INSTALL/bin:$PATH"
 fi
 
+autoload -Uz compinit && compinit
+autoload -Uz bashcompinit && bashcompinit
+(( $+commands[llama-cli] )) && source <(llama-cli --completion-bash)
+
+llama-server() {
+  HF_TOKEN="$(cat ~/.cache/huggingface/token 2>/dev/null)" command llama-server "$@"
+}
+
 # A fortune from a thinking cow at startup, wherever Homebrew or apt put them.
 for _bin in /opt/homebrew/bin /usr/games; do
   if [ -x $_bin/cowthink -a -x $_bin/fortune ]; then
